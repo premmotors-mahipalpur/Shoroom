@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Vijay Sir's Showroom - Finance Transactions</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background: #f6faff;
+      margin: 0;
+      color: #1a2d45;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 20px;
+    }
+    .login-container, .finance-container {
+      background: #fff;
+      border-radius: 10px;
+      box-shadow: 0 8px 28px rgba(35, 55, 90, .10);
+      padding: 40px 35px;
+      max-width: 900px;
+      width: 100%;
+    }
+    .finance-container {
+      display: none;
+      flex-direction: column;
+      overflow-x: auto;
+      padding: 36px 30px 32px 30px;
+    }
+    h2 {
+      text-align: center;
+      color: #184365;
+      font-size: 2rem;
+      letter-spacing: 1px;
+      margin-bottom: 30px;
+    }
+    h3 {
+      font-weight: 600;
+      margin-bottom: 24px;
+      color: #23457b;
+      text-align: center;
+    }
+    label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 8px;
+      color: #23457b;
+    }
+    input[type="password"] {
+      width: 100%;
+      padding: 10px;
+      font-size: 1.1rem;
+      border-radius: 6px;
+      border: 1.8px solid #cdd5e0;
+      margin-bottom: 18px;
+      box-sizing: border-box;
+    }
+    button {
+      background-color: #2d74bd;
+      color: white;
+      padding: 12px 18px;
+      border: none;
+      border-radius: 6px;
+      font-size: 1.15rem;
+      cursor: pointer;
+      width: 100%;
+      transition: background-color .3s ease;
+      margin-bottom: 16px;
+    }
+    button:hover {
+      background-color: #234a7d;
+    }
+    .error-msg {
+      color: #d64545;
+      margin-bottom: 18px;
+      font-weight: 600;
+      display: none;
+      text-align: center;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: #f6f9ff;
+      border-radius: 7px;
+      overflow: hidden;
+      min-width: 900px;
+      margin-top: 12px;
+    }
+    thead {
+      background: #2d74bd;
+      color: #fff;
+    }
+    th, td {
+      padding: 13px 10px;
+      text-align: left;
+      white-space: nowrap;
+      border-bottom: 1px solid #e4eefa;
+    }
+    tbody tr:last-child td {
+      border-bottom: none;
+    }
+    .car-model {
+      font-weight: 500;
+      color: #23457b;
+    }
+    .amount {
+      font-weight: 500;
+      color: #189e55;
+    }
+    .date {
+      color: #5673a5;
+    }
+    .status {
+      color: #189e55;
+      background: #deffe6;
+      padding: 6px 10px;
+      border-radius: 4px;
+      font-weight: 500;
+      display: inline-block;
+    }
+    @media (max-width: 700px) {
+      .finance-container { padding: 24px 8px 24px 8px; overflow-x: scroll;}
+      th, td { font-size: 0.95rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="login-container" id="loginPage">
+    <h2>Showroom Finance Access</h2>
+    <label for="passwordInput">Enter Password to View Transactions:</label>
+    <input type="password" id="passwordInput" placeholder="Password" />
+    <div class="error-msg" id="errorMsg">Incorrect password. Please try again.</div>
+    <button onclick="checkPassword()">Login</button>
+  </div>
+
+  <div class="finance-container" id="financePage">
+    <h2>Finance Transactions - Suzuki Arena</h2>
+    <h3>Showroom Owner: Vijay Sir | Prem Motors, Mahipalpur</h3>
+    <table>
+      <thead>
+        <tr>
+          <th>Car Model</th>
+          <th>Buyer</th>
+          <th>Date</th>
+          <th>Finance Amount</th>
+          <th>Remaining Balance</th>
+          <th>Transaction ID</th>
+          <th>Mode</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td class="car-model">Maruti Suzuki Swift ZXi+</td><td>Amit Saxena</td><td class="date">27 Sep 2025</td><td class="amount">₹80,00,000</td><td class="amount">₹25,00,000</td><td>TXN1023011291</td><td>NEFT</td><td class="status">Completed</td></tr>
+        <tr><td class="car-model">Maruti Suzuki WagonR VXi</td><td>Poonam Arora</td><td class="date">14 Aug 2025</td><td class="amount">₹59,00,000</td><td class="amount">₹6,00,000</td><td>TXN1023011366</td><td>UPI</td><td class="status">Completed</td></tr>
+        <tr><td class="car-model">Maruti Suzuki Ertiga Alpha</td><td>Shubham Yadav</td><td class="date">29 Jul 2025</td><td class="amount">₹1,25,00,000</td><td class="amount">₹80,00,000</td><td>TXN1023011483</td><td>RTGS</td><td class="status">Completed</td></tr>
+        <tr><td class="car-model">Maruti Suzuki Baleno Zeta</td><td>Neha Kapoor</td><td class="date">11 Jul 2025</td><td class="amount">₹1,23,00,000</td><td class="amount">₹50,00,000</td><td>TXN1023011518</td><td>NEFT</td><td class="status">Completed</td></tr>
+        <tr><td class="car-model">Maruti Suzuki Dzire ZXi</td><td>Rahul Mehra</td><td class="date">10 Sep 2025</td><td class="amount">₹75,00,000</td><td class="amount">₹20,00,000</td><td>TXN1023011520</td><td>NEFT</td><td class="status">Completed</td></tr>
+        <tr><td class="car-model">Maruti Suzuki Alto K10 LXI</td><td>Vikas Sharma</td><td class="date">05 Sep 2025</td><td class="amount">₹45,50,000</td><td class="amount">₹7,00,000</td><td>TXN1023011531</td><td>NEFT</td><td class="status">Completed</td></tr>
+        <tr><td class="car-model">Maruti Suzuki S-Cross Zeta</td><td>Anjali Gupta</td><td class="date">01 Sep 2025</td><td class="amount">₹95,00,000</td><td class="amount">₹45,00,000</td><td>TXN1023011542</td><td>UPI</td><td class="status">Completed</td></tr>
+        <tr><td class="car-model">Maruti Suzuki Vitara Brezza VDi</td><td>Rohan Singh</td><td class="date">27 Aug 2025</td><td class="amount">₹88,00,000</td><td class="amount">₹30,00,000</td><td>TXN1023011553</td><td>RTGS</td><td class="status">Completed</td></tr>
+        <tr><td class="car-model">Maruti Suzuki Swift LXI</td><td>Sana Khan</td><td class="date">26 Aug 2025</td><td class="amount">₹60,00,000</td><td class="amount">₹10,00,000</td><td>TXN1023011564</td><td>NEFT</td><td class="status">Completed</td></tr>
+        <tr><td class="car-model">Maruti Suzuki Baleno Sigma</td><td>Vijay Kumar</td><td class="date">20 Aug 2025</td><td class="amount">₹1,05,00,000</td><td class="amount">₹55,00,000</td><td>TXN1023011575</td><td>NEFT</td><td class="status">Completed</td></tr>
+        <tr><td class="car-model">Maruti Suzuki Ciaz Delta</td><td>Deepak Mehra</td><td class="date">16 Aug 2025</td><td class="amount">₹90,00,000</td><td class="amount">₹40,00,000</td><td>TXN1023011586</td><td>UPI</td><td class="status">Completed</td></tr>
+        <tr><td class="car-model">Maruti Suzuki Alto 800 LXI</td><td>Neelam Verma</td><td class="date">10 Aug 2025</td><td class="amount">₹38,00,000</td><td class="amount">₹5,00,000</td><td>TXN1023011597</td><td>NEFT</td><td class="status">Completed</td></tr>
+        <tr><td class="car-model">Maruti Suzuki Ertiga VDi</td><td>Suresh Patel</td><td class="date">05 Aug 2025</td><td class="amount">₹1,00,00,000</td><td class="amount">₹60,00,000</td><td>TXN1023011608</td><td>RTGS</td><td class="status">Completed</td></tr>
+        <tr><td class="car-model">Maruti Suzuki WagonR VXi</td><td>Sunita Joshi</td><td class="date">01 Aug 2025</td><td class="amount">₹58,00,000</td><td class="amount">₹18,00,000</td><td>TXN1023011619</td><td>NEFT</td><td class="status">Completed</td></tr>
+        <tr><td class="car-model">Maruti Suzuki Swift Dzire ZDi</td><td>Rajesh Nair</td><td class="date">28 Jul 2025</td><td class="amount">₹1,15,00,000</td><td class="amount">₹65,00,000</td><td>TXN1023011620</td><td>UPI</td><td class="status">Completed</td></tr>
+        <tr><td class="car-model">Maruti Suzuki Brezza VXi+</td><td>Meena Bedi</td><td class="date">23 Jul 2025</td><td class="amount">₹1,29,00,000</td><td class="amount">₹70,00,000</td><td>TXN1023011631</td><td>NEFT</td><td class="status">Completed</td></tr>
+        <tr><td class="car-model">Maruti Suzuki Celerio VXi O</td><td>Ajay Thakur</td><td class="date">19 Jul 2025</td><td class="amount">₹42,00,000</td><td class="amount">₹9,50,000</td><td>TXN1023011642</td><td>RTGS</td><td class="status">Completed</td></tr>
+        <tr><td class="car-model">Maruti Suzuki Ignis Alpha</td><td>Kiran Desai</td><td class="date">15 Jul 2025</td><td class="amount">₹43,00,000</td><td class="amount">₹14,00,000</td><td>TXN1023011653</td><td>UPI</td><td class="status">Completed</td></tr>
+        <tr><td class="car-model">Maruti Suzuki Ertiga ZXi</td><td>Sunil Kumar</td><td class="date">10 Jul 2025</td><td class="amount">₹1,12,00,000</td><td class="amount">₹50,00,000</td><td>TXN1023011664</td><td>RTGS</td><td class="status">Completed</td></tr>
+        <tr><td class="car-model">Maruti Suzuki Baleno RS</td><td>Ritesh Agarwal</td><td class="date">07 Jul 2025</td><td class="amount">₹1,20,00,000</td><td class="amount">₹60,00,000</td><td>TXN1023011675</td><td>NEFT</td><td class="status">Completed</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <script>
+    const correctPassword = "vijay2025";
+
+    function checkPassword() {
+      const pwdInput = document.getElementById('passwordInput').value.trim();
+      const errorMsg = document.getElementById('errorMsg');
+
+      if(pwdInput === correctPassword){
+        document.getElementById('loginPage').style.display = "none";
+        document.getElementById('financePage').style.display = "flex";
+        errorMsg.style.display = "none";
+      } else {
+        errorMsg.style.display = "block";
+      }
+    }
+
+    // Allow Enter key to submit password
+    document.getElementById('passwordInput').addEventListener('keypress', function(e){
+      if(e.key === 'Enter') {
+        checkPassword();
+      }
+    });
+  </script>
+
+</body>
+</html>
